@@ -1,4 +1,35 @@
 {
   "id": "FEAT-002",
-  "status": "pending"
+  "type": "feat",
+  "description": "Build the Visual QR Code Engine with Gen Z customization: color pickers, gradients, eye/body shape selection, logo upload, premium frames, download (PNG/SVG), responsive layout, and tier simulation toggle.",
+  "status": "in_progress",
+  "steps": [
+    "Create src/components/qr/types.ts with TypeScript interfaces for QR customization options",
+    "Create src/components/qr/qr-customizer.tsx - client component with color pickers, gradient toggle, eye shape, body shape selection",
+    "Create src/components/qr/qr-preview.tsx - client component rendering the QR code with all customizations applied",
+    "Create src/components/qr/logo-uploader.tsx - client component with FileReader for logo upload to data URL",
+    "Create src/components/qr/frame-selector.tsx - client component with 5+ premium frame options",
+    "Create src/components/qr/download-button.tsx - client component rendering QR to canvas for PNG/SVG download",
+    "Create src/components/qr/tier-toggle.tsx - client component with useState to toggle Guest/Sosmed/Office tiers",
+    "Create src/app/qr-generator/page.tsx - responsive layout with customization left, preview right on desktop",
+    "Verify with pnpm build"
+  ],
+  "acceptance_criteria": [
+    "QR generator page renders with a customization panel and live preview",
+    "Color pickers allow changing foreground and background colors",
+    "Gradient toggle enables gradient fill on QR code",
+    "Eye shape selector offers at least 3 options",
+    "Body shape selector offers at least 3 options",
+    "Logo upload converts image to data URL and overlays on QR",
+    "Frame selector shows 5+ premium decorative frames",
+    "Download button exports QR as PNG",
+    "Tier toggle shows/hides premium features based on selected tier",
+    "Layout is responsive (side-by-side on desktop, stacked on mobile)",
+    "pnpm build completes without errors"
+  ],
+  "verification": [
+    "Run pnpm build and confirm exit code 0"
+  ],
+  "blocked_reason": null,
+  "findings": null
 }
