@@ -1,15 +1,45 @@
 import { NextResponse } from "next/server";
 
 /**
+ * Validates the Authorization header against the ADMIN_SECRET_TOKEN env var.
+ * Expects: "Bearer <token>"
+ */
+function isAuthorized(request: Request): boolean {
+  const adminToken = process.env.ADMIN_SECRET_TOKEN;
+  if (!adminToken) {
+    // If no token is configured, deny all requests for safety.
+    return false;
+  }
+  const authHeader = request.headers.get("Authorization");
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return false;
+  }
+  const token = authHeader.slice("Bearer ".length);
+  return token === adminToken;
+}
+
+/**
  * POST /api/payment/notify
  * Sends payment notification to admin via Telegram and Callmebot.
+ * Requires Authorization: Bearer <ADMIN_SECRET_TOKEN> header.
  */
 export async function POST(request: Request) {
+  if (!isAuthorized(request)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized" },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = await request.json();
-    const { package: packageName, amount, fileName } = body;
+    const { package: packageName, amount, fileName, proofBase64 } = body;
 
-    const message = `New payment received!\nPackage: ${packageName}\nAmount: Rp ${amount?.toLocaleString("id-ID") ?? "unknown"}\nProof: ${fileName ?? "none"}`;
+    let message = `New payment received!\nPackage: ${packageName}\nAmount: Rp ${amount?.toLocaleString("id-ID") ?? "unknown"}\nProof: ${fileName ?? "none"}`;
+
+    if (proofBase64) {
+      message += "\n(Proof image attached as base64 in payload)";
+    }
 
     // Send Telegram notification
     const telegramToken = process.env.TELEGRAM_BOT_TOKEN;

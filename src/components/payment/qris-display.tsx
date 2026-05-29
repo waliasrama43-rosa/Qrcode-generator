@@ -11,6 +11,9 @@ interface QRISDisplayProps {
 }
 
 export function QRISDisplay({ qrisResult }: QRISDisplayProps) {
+  // NOTE (MVP): The 15-minute countdown is client-side only. There is no server-side
+  // expiration enforcement. For production, the server should mark payments as expired
+  // after the timeout period and invalidate stale QRIS codes.
   const [timeLeft, setTimeLeft] = React.useState(15 * 60); // 15 minutes in seconds
 
   React.useEffect(() => {

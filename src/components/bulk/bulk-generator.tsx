@@ -25,6 +25,10 @@ export function BulkGenerator({ rows, onComplete }: BulkGeneratorProps) {
   const generateQRCodes = useCallback(async () => {
     if (rows.length === 0) return;
 
+    // NOTE (MVP): Sequential QR generation uses createRoot per row with a 50ms delay
+    // to ensure canvas renders. For 1000 rows this takes ~50s minimum. For production
+    // optimization, consider using Web Workers with an OffscreenCanvas-based QR renderer
+    // to parallelize generation without DOM churn.
     setIsGenerating(true);
     setTotal(rows.length);
     setProgress(0);

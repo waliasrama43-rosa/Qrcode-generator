@@ -2,10 +2,36 @@ import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 
 /**
+ * Validates the Authorization header against the ADMIN_SECRET_TOKEN env var.
+ * Expects: "Bearer <token>"
+ */
+function isAuthorized(request: Request): boolean {
+  const adminToken = process.env.ADMIN_SECRET_TOKEN;
+  if (!adminToken) {
+    // If no token is configured, deny all requests for safety.
+    return false;
+  }
+  const authHeader = request.headers.get("Authorization");
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return false;
+  }
+  const token = authHeader.slice("Bearer ".length);
+  return token === adminToken;
+}
+
+/**
  * POST /api/payment/approve
  * Approves or rejects a payment and updates the user subscription in Supabase.
+ * Requires Authorization: Bearer <ADMIN_SECRET_TOKEN> header.
  */
 export async function POST(request: Request) {
+  if (!isAuthorized(request)) {
+    return NextResponse.json(
+      { success: false, error: "Unauthorized" },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = await request.json();
     const { paymentId, action } = body;

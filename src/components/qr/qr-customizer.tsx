@@ -205,27 +205,28 @@ export function QRCustomizer({ options, onChange, tier }: QRCustomizerProps) {
         </div>
       </div>
 
-      {/* Eye Shape - Premium */}
-      <div className={!isPremium ? "pointer-events-none opacity-50" : ""}>
+      {/* Eye Shape - Premium (custom shapes coming soon) */}
+      <div className="pointer-events-none opacity-50">
         <div className="mb-2 flex items-center justify-between">
           <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
             Eye Shape
           </label>
-          {!isPremium && (
-            <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-              Sosmed+
-            </span>
-          )}
+          <span className="rounded bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+            Coming soon
+          </span>
         </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+          Custom eye shapes will be available in a future update.
+        </p>
         <div className="grid grid-cols-4 gap-2">
           {eyeShapes.map((shape) => (
             <button
               key={shape.value}
-              onClick={() => onChange({ eyeShape: shape.value })}
+              disabled
               className={`rounded-md border p-2 text-xs transition-colors ${
                 options.eyeShape === shape.value
                   ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
-                  : "border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400"
+                  : "border-gray-200 text-gray-600 dark:border-gray-700 dark:text-gray-400"
               }`}
             >
               {shape.label}
@@ -234,27 +235,28 @@ export function QRCustomizer({ options, onChange, tier }: QRCustomizerProps) {
         </div>
       </div>
 
-      {/* Body Shape - Premium */}
-      <div className={!isPremium ? "pointer-events-none opacity-50" : ""}>
+      {/* Body Shape - Premium (custom shapes coming soon) */}
+      <div className="pointer-events-none opacity-50">
         <div className="mb-2 flex items-center justify-between">
           <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
             Body Shape
           </label>
-          {!isPremium && (
-            <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-              Sosmed+
-            </span>
-          )}
+          <span className="rounded bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-400">
+            Coming soon
+          </span>
         </div>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">
+          Custom body shapes will be available in a future update.
+        </p>
         <div className="grid grid-cols-4 gap-2">
           {bodyShapes.map((shape) => (
             <button
               key={shape.value}
-              onClick={() => onChange({ bodyShape: shape.value })}
+              disabled
               className={`rounded-md border p-2 text-xs transition-colors ${
                 options.bodyShape === shape.value
                   ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
-                  : "border-gray-200 text-gray-600 hover:border-gray-300 dark:border-gray-700 dark:text-gray-400"
+                  : "border-gray-200 text-gray-600 dark:border-gray-700 dark:text-gray-400"
               }`}
             >
               {shape.label}

@@ -18,6 +18,8 @@ function PaymentContent() {
   const [qrisResult, setQrisResult] = React.useState<QRISResult | null>(null);
   const [proofUploaded, setProofUploaded] = React.useState(false);
   const [submitted, setSubmitted] = React.useState(false);
+  const [proofDataUrl, setProofDataUrl] = React.useState<string | null>(null);
+  const [proofFileName, setProofFileName] = React.useState<string | null>(null);
 
   const handlePackageSelect = (pkg: PackageOption) => {
     setSelectedPackage(pkg.id);
@@ -25,29 +27,38 @@ function PaymentContent() {
     setQrisResult(result);
     setProofUploaded(false);
     setSubmitted(false);
+    setProofDataUrl(null);
+    setProofFileName(null);
   };
 
-  const handleUpload = async (file: File) => {
+  const handleUpload = (file: File, dataUrl: string) => {
     setProofUploaded(true);
+    // Store proof data for submission. The proof is uploaded to Supabase Storage
+    // in the UploadProof component. The data URL is kept as a fallback reference.
+    setProofDataUrl(dataUrl);
+    setProofFileName(file.name);
+  };
 
-    // Notify admin via API
+  const handleSubmit = async () => {
+    setSubmitted(true);
+
+    // Submit payment proof to the server-side submit endpoint.
+    // This endpoint does not require admin auth - it records the payment
+    // and triggers an admin notification internally.
     try {
-      await fetch("/api/payment/notify", {
+      await fetch("/api/payment/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           package: selectedPackage,
           amount: qrisResult?.totalAmount,
-          fileName: file.name,
+          fileName: proofFileName,
+          proofBase64: proofDataUrl,
         }),
       });
     } catch (error) {
-      console.error("Failed to send notification:", error);
+      console.error("Failed to submit payment:", error);
     }
-  };
-
-  const handleSubmit = () => {
-    setSubmitted(true);
   };
 
   if (isAdmin) {

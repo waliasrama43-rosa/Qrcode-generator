@@ -50,7 +50,7 @@ export function DownloadButton({
       </Button>
       <Button onClick={handleDownloadSVG} variant="outline" className="flex-1">
         <Download className="mr-2 h-4 w-4" />
-        SVG
+        SVG (raster)
       </Button>
     </div>
   );

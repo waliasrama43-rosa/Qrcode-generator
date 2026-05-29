@@ -3,6 +3,11 @@ import { crc16CCITT } from "./crc16";
 /**
  * Base QRIS payload WITHOUT CRC and WITHOUT nominal tag.
  * Merchant: ROSABELLA DIGI (must never be modified)
+ *
+ * NOTE (MVP by design): This base payload is hardcoded for the specific merchant
+ * ROSABELLA DIGI as specified in the PRD. The Tag 54 insertion relies on the
+ * "5802ID" substring position within this payload. If the merchant changes,
+ * this base string and the insertion logic must be updated together.
  */
 const BASE_PAYLOAD =
   "00020101021126740022ID.CO.BANKMUAMALAT.WWW011893600147265474970902155499712001344810303UMI51440014ID.CO.QRIS.WWW0215ID10232525176520303UMI5204549953033605802ID5914ROSABELLA DIGI6008PASURUAN61056717662070703A01";

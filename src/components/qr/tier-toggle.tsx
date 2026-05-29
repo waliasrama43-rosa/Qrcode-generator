@@ -14,6 +14,15 @@ const tiers: { value: Tier; label: string; description: string }[] = [
   { value: "office", label: "Office", description: "Rp 15-25K" },
 ];
 
+/**
+ * Tier simulation toggle for the QR generator.
+ *
+ * NOTE (MVP by design): Tier gating is intentionally client-side only.
+ * Per the PRD, all computation is client-side to maintain Rp 0 server cost.
+ * Premium features are gated via CSS (pointer-events + opacity) rather than
+ * server-side enforcement. For a production release beyond MVP, consider
+ * adding server-side validation or watermarking on exports.
+ */
 export function TierToggle({ tier, onTierChange }: TierToggleProps) {
   return (
     <div className="flex items-center gap-1 rounded-lg bg-gray-100 p-1 dark:bg-gray-800">
