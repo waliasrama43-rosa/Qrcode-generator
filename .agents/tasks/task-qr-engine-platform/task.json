@@ -1,0 +1,7 @@
+{
+  "task_id": "task-qr-engine-platform",
+  "task_description": "Build the QR Engine & Interactive Document Signer Platform MVP (v3.2) - a full-stack Next.js application with Visual QR Code Engine (Gen Z customization), Bulk Processor & PDF Signer (Office), and Dynamic QRIS Payment Flow with Telegram admin notifications.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

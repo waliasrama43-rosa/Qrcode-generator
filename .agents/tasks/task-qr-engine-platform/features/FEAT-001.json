@@ -1,0 +1,38 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Initialize Next.js project with App Router, TypeScript, Tailwind CSS, and all required dependencies. Set up project structure, environment configuration, Supabase client, and base layout with navigation.",
+  "status": "in_progress",
+  "steps": [
+    "Initialize Next.js project in /projects/sandbox/Qrcode-generator using pnpm: run `pnpm create next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-pnpm` (use defaults/yes for all prompts)",
+    "Install core dependencies: `pnpm add qrcode.react @supabase/supabase-js pdf-lib jszip file-saver react-draggable lucide-react class-variance-authority clsx tailwind-merge`",
+    "Install dev dependencies: `pnpm add -D @types/file-saver`",
+    "Create .env.example with placeholder values: NEXT_PUBLIC_SUPABASE_URL=your_supabase_url, NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key, TELEGRAM_BOT_TOKEN=your_telegram_bot_token, TELEGRAM_CHAT_ID=your_chat_id, CALLMEBOT_API_KEY=your_callmebot_key, CALLMEBOT_PHONE=your_phone_number",
+    "Create .env.local that copies .env.example values (for development)",
+    "Create src/lib/supabase.ts - Supabase client initialization using createClient with env vars",
+    "Create src/lib/cn.ts - utility function combining clsx and tailwind-merge",
+    "Create base layout in src/app/layout.tsx with Inter font, dark/light theme support via CSS variables, and responsive navigation header with links: Home, QR Generator, Bulk Processor, PDF Signer, Payment",
+    "Create src/app/page.tsx as landing page with hero section showing product name 'QR Engine & Document Signer', tagline, pricing tier cards (Guest/Sosmed/Office), and CTA buttons to each module",
+    "Create src/components/ui/button.tsx - reusable button component with variants (primary, secondary, outline, ghost) using class-variance-authority",
+    "Create src/components/ui/card.tsx - reusable card component with header, content, footer sections",
+    "Create src/components/ui/input.tsx - reusable input component",
+    "Create src/components/ui/tabs.tsx - reusable tabs component for switching between views",
+    "Create src/components/layout/navbar.tsx - responsive navigation bar with mobile hamburger menu",
+    "Add .gitignore entries for .env.local, node_modules, .next",
+    "Verify the project builds with `pnpm build` and starts without errors"
+  ],
+  "acceptance_criteria": [
+    "pnpm build completes without errors",
+    "pnpm dev starts the dev server successfully",
+    "All environment variables are documented in .env.example",
+    "Navigation links render on the landing page",
+    "Landing page displays pricing tiers for Guest, Sosmed, and Office packages",
+    "Supabase client is properly configured in src/lib/supabase.ts"
+  ],
+  "verification": [
+    "Run `pnpm build` and confirm exit code 0",
+    "Run `pnpm lint` and confirm no errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

@@ -1,0 +1,29 @@
+{
+  "project_type": "Next.js App Router full-stack web application with Supabase backend",
+  "language": "TypeScript",
+  "build_system": "Next.js with pnpm, deployed to Vercel",
+  "test_framework": "Jest with React Testing Library for unit tests",
+  "build_command": "pnpm build",
+  "test_command": "pnpm test",
+  "verification_instructions": "1. Run pnpm build to verify no TypeScript/build errors. 2. Run pnpm test to verify unit tests pass. 3. Run pnpm lint to verify code quality.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "1. cd /projects/sandbox/Qrcode-generator. 2. pnpm install. 3. Copy .env.example to .env.local with placeholder values.",
+  "environment_constraints": "OPEN_INTERNET - full network access. Node.js v22 with pnpm available. No Docker daemon needed - use pnpm directly for builds.",
+  "contribution_requirements": "Greenfield project - establishing conventions from scratch. Use Next.js App Router patterns, TypeScript strict mode, Tailwind CSS for styling.",
+  "key_patterns": "Next.js 14+ App Router with src/app directory, client components for heavy computation (QR gen, PDF processing, ZIP), server actions for Supabase interactions, Tailwind CSS with shadcn/ui components",
+  "relevant_files": [
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/app/qr-generator/page.tsx",
+    "src/app/bulk-processor/page.tsx",
+    "src/app/pdf-signer/page.tsx",
+    "src/app/payment/page.tsx",
+    "src/lib/supabase.ts",
+    "src/lib/qris.ts",
+    "src/lib/crc16.ts",
+    "src/components/qr/",
+    "src/components/pdf/",
+    "src/components/payment/"
+  ],
+  "directory_structure": "src/app/ - Next.js App Router pages, src/components/ - React components, src/lib/ - utility libraries (QRIS, CRC16, Supabase client), public/ - static assets"
+}
