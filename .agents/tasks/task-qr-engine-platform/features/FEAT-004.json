@@ -1,4 +1,35 @@
 {
   "id": "FEAT-004",
-  "status": "pending"
+  "type": "feat",
+  "description": "Build the Dynamic QRIS Payment Flow with CRC16-CCITT-FALSE algorithm, QRIS payload builder with nominal injection, payment page with package selection and countdown timer, API routes for notifications and approval, admin panel for payment management, and Supabase schema documentation.",
+  "status": "in_progress",
+  "steps": [
+    "Create src/lib/crc16.ts - CRC16-CCITT-FALSE algorithm implementation",
+    "Create src/lib/qris.ts - QRIS payload builder with nominal injection and unique code generation",
+    "Create src/components/payment/package-selector.tsx - package selection cards (Sosmed and Office)",
+    "Create src/components/payment/qris-display.tsx - QR code display with amount and countdown timer",
+    "Create src/components/payment/upload-proof.tsx - transfer proof upload component",
+    "Create src/components/payment/admin-panel.tsx - admin panel for pending payments with approve/reject",
+    "Create src/app/payment/page.tsx - payment page integrating all payment components",
+    "Create src/app/api/payment/notify/route.ts - POST endpoint for Telegram and Callmebot notifications",
+    "Create src/app/api/payment/approve/route.ts - POST endpoint for updating subscription in Supabase",
+    "Create src/lib/supabase-schema.sql - SQL schema documentation for users and payments tables",
+    "Verify with pnpm build"
+  ],
+  "acceptance_criteria": [
+    "CRC16-CCITT-FALSE produces correct checksums",
+    "QRIS payload correctly injects nominal amount before 5802ID tag",
+    "CRC is appended after 6304 tag using full payload string",
+    "Payment page renders with package selection cards",
+    "QR code is displayed after package selection",
+    "15-minute countdown timer is displayed",
+    "Transfer proof upload button is functional",
+    "Admin panel shows pending payments with approve/reject buttons",
+    "API routes handle POST requests correctly",
+    "SQL schema documents users and payments tables",
+    "pnpm build completes without errors"
+  ],
+  "verification": [
+    "Run pnpm build and confirm exit code 0"
+  ]
 }
