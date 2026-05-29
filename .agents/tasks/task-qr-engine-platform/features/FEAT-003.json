@@ -1,4 +1,35 @@
 {
   "id": "FEAT-003",
-  "status": "pending"
+  "type": "feat",
+  "description": "Build the Bulk Processor (Excel/CSV import with QR generation and ZIP download) and PDF Signer (PDF upload, drag-and-drop QR stamp placement, and export with embedded QR code).",
+  "status": "in_progress",
+  "steps": [
+    "Install xlsx dependency: pnpm add xlsx",
+    "Create src/components/bulk/excel-uploader.tsx - client component for Excel/CSV file upload and parsing",
+    "Create src/components/bulk/bulk-generator.tsx - client component that generates QR codes from parsed data with progress bar, enforces 1000 row limit",
+    "Create src/components/bulk/bulk-download.tsx - client component that packages generated QR codes into a ZIP file for download",
+    "Create src/app/bulk-processor/page.tsx - page with file upload, data preview, generation controls, and download",
+    "Create src/components/pdf/pdf-uploader.tsx - client component for PDF file upload",
+    "Create src/components/pdf/pdf-stamp.tsx - client component with drag-and-drop QR stamp placement on PDF preview",
+    "Create src/components/pdf/pdf-export.tsx - client component that exports PDF with embedded QR stamp using pdf-lib",
+    "Create src/app/pdf-signer/page.tsx - page with PDF upload, stamp placement, and export controls",
+    "Verify with pnpm build"
+  ],
+  "acceptance_criteria": [
+    "Bulk processor page renders with file upload for Excel/CSV",
+    "Excel/CSV files are parsed and data displayed in preview table",
+    "1000 row limit is enforced with user notification",
+    "QR codes are generated from parsed data with progress indicator",
+    "Generated QR codes can be downloaded as a ZIP file",
+    "PDF signer page renders with PDF upload control",
+    "Uploaded PDF displays a preview area for stamp placement",
+    "QR stamp can be dragged to position on the PDF preview",
+    "PDF can be exported with the QR stamp embedded at the chosen position",
+    "pnpm build completes without errors"
+  ],
+  "verification": [
+    "Run pnpm build and confirm exit code 0"
+  ],
+  "blocked_reason": null,
+  "findings": null
 }
