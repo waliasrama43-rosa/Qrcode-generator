@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "chore",
   "description": "Initialize Next.js project with App Router, TypeScript, Tailwind CSS, and all required dependencies. Set up project structure, environment configuration, Supabase client, and base layout with navigation.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Initialize Next.js project in /projects/sandbox/Qrcode-generator using pnpm: run `pnpm create next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias '@/*' --use-pnpm` (use defaults/yes for all prompts)",
     "Install core dependencies: `pnpm add qrcode.react @supabase/supabase-js pdf-lib jszip file-saver react-draggable lucide-react class-variance-authority clsx tailwind-merge`",
@@ -34,5 +34,5 @@
     "Run `pnpm lint` and confirm no errors"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "Next.js 16.2.6 scaffolded with Tailwind CSS v4 (uses @import 'tailwindcss' and @theme inline syntax instead of tailwind.config.js). ESLint 9 with flat config (eslint.config.mjs). The directory name has capitals which causes npm naming issues - worked around by creating in lowercase dir then renaming. Build and lint pass cleanly."
 }
